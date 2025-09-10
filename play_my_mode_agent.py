@@ -52,14 +52,6 @@ def play_song(song_name):
     except Exception as e:
         return f"❌ Error playing song: {str(e)}"
 
-# def play_song(song_name: str):
-#     """
-#     Stub function for demonstration.
-#     Replace this with actual Spotify API calls.
-#     """
-#     print(f"Now playing: {song_name}")
-#     return f"Agent played: {song_name}"
-
 # ======= Define the function schema for OpenAI Modules =======
 tools = [
     {
