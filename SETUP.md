@@ -61,7 +61,7 @@ OPENAI_API_KEY=your_actual_openai_api_key_here
 
 ```bash
 # Using uv (recommended)
-uv run python play_my_mode_agent.py
+uv run play_my_mode_agent.py
 
 # Or using python directly
 python play_my_mode_agent.py
