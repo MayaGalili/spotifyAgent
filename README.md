@@ -1,56 +1,69 @@
-## Master AI Agentic Engineering -  build autonomous AI Agents
+# Spotify AI Agent
 
-### 6 week journey to code and deploy AI Agents with OpenAI Agents SDK, CrewAI, LangGraph, AutoGen and MCP
+A simple AI agent that plays songs on Spotify using natural language commands and OpenAI's function calling.
 
-![Autonomous Agent](assets/autonomy.png)
+## Features
 
-_If you're looking at this in Cursor, please right click on the filename in the Explorer on the left, and select "Open preview", to view the formatted version._
+- 🎵 **Natural Language Control** - Say "Play Bohemian Rhapsody" and it plays!
+- 🤖 **OpenAI Function Calling** - Uses modern AI to understand your requests
+- 🎧 **Smart Device Detection** - Plays on available devices or your computer
+- 🔍 **Song Search** - Finds songs by name, artist, or genre
 
-I couldn't be more excited to welcome you! This is the start of your 6 week adventure into the powerful, astonishing and often surreal world of Agentic AI.
+## Quick Start
 
-### Before you begin
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-I'm here to help you be most successful! Please do reach out if I can help, either in the platform or by emailing me direct (ed@edwarddonner.com). It's always great to connect with people on LinkedIn to build up the community - you'll find me here:  
-https://www.linkedin.com/in/eddonner/  
-And this is new to me, but I'm also trying out X/Twitter at [@edwarddonner](https://x.com/edwarddonner) - if you're on X, please show me how it's done 😂  
+### 2. Set Up API Keys
+Create a `.env` file with your credentials:
+```env
+SPOTIFY_CLIENT_ID=your_spotify_client_id
+SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+SPOTIFY_URI=http://localhost:8888/callback
+OPENAI_API_KEY=your_openai_api_key
+```
 
-### The not-so-dreaded setup instructions
+### 3. Run the Agent
+```bash
+python play_my_mode_agent.py
+```
 
-Perhaps famous last words: but I really, truly hope that I've put together an environment that will be not too horrific to set up!
+### 4. Try Commands
+- "Play Bohemian Rhapsody"
+- "Play some jazz music"
+- "Play Imagine by John Lennon"
 
-- Windows people, your instructions are [here](setup/SETUP-PC.md)
-- Mac people, yours are [here](setup/SETUP-mac.md)
-- Linux people, yours are [here](setup/SETUP-linux.md)
+## Requirements
 
-Any problems, please do contact me.
+- Python 3.12+
+- Spotify account and developer credentials
+- OpenAI API key
+- Spotify app open on your computer
 
-### Important notes for CrewAI week (Week 3)
+## How It Works
 
-Windows PC users: you will need to have checked the "gotcha #4" at the top of the [SETUP-PC](setup/SETUP-PC.md) instructions -- installing Microsoft Build Tools.  
-Then, you will need to run this command in a Cursor Terminal in the project root directory in order to run the Crew commands:  
-`uv tool install crewai`   
-And in case you've used Crew before, it might be worth doing this to make sure you have the latest:  
-`uv tool upgrade crewai`  
+1. **User Input**: Natural language like "Play Bohemian Rhapsody"
+2. **AI Analysis**: OpenAI determines this needs the `play_song` function
+3. **Function Call**: Agent calls `play_song("Bohemian Rhapsody")`
+4. **Spotify API**: Searches and plays the song
+5. **Response**: Confirms what's playing
 
-Then please keep in mind for Crew:
+## Setup Instructions
 
-1. There are two ways that you can work on the CrewAI project in week 3. Either review the code for each project while I build it, and then do `crewai run` to see it in action. Or if you prefer to be more hands-on, then create your own Crew project from scratch to mirror mine; for example, create `my_debate` to go alongside `debate`, and write the code alongside me. Either approach works!  
-2. Windows users: there's a new issue that was recently introduced by one of Crew's libraries. Until this is fixed, you might get a "unicode" error when you try to run `crewai create crew`.  If that happens, please try running this command in the Terminal first: `$env:PYTHONUTF8 = "1"`  
+Get your API keys:
+- **Spotify**: [Developer Dashboard](https://developer.spotify.com/dashboard)
+- **OpenAI**: [Platform](https://platform.openai.com/api-keys)
 
-### Super useful resources
+See `SETUP.md` for detailed instructions.
 
-- The course [resources](https://edwarddonner.com/2025/04/21/the-complete-agentic-ai-engineering-course/) with videos
-- Many essential guides in the [guides](guides/01_intro.ipynb) section
-- The [troubleshooting](setup/troubleshooting.ipynb) notebook
+## Troubleshooting
 
-### API costs - please read me!
+- **"No Spotify devices found"** → Open Spotify on your computer
+- **"Failed to get access token"** → Check your .env file credentials
+- **"OpenAI API Error"** → Verify your OpenAI API key
 
-This course does involve making calls to OpenAI and other frontier models, requiring an API key and a small spend, which we set up in the SETUP instructions. If you'd prefer not to spend on API calls, there are cheaper alternatives like DeepSeek and free alternatives like using Ollama!
+## License
 
-Details are [here](guides/09_ai_apis_and_ollama.ipynb).
-
-Be sure to monitor your API costs to ensure you are totally happy with any spend. For OpenAI, the dashboard is [here](https://platform.openai.com/usage).
-
-### ABOVE ALL ELSE -
-
-Be sure to have fun with the course! You could not have picked a better time to be learning about Agentic AI. I hope you enjoy every single minute! And if you get stuck at any point - [contact me](https://www.linkedin.com/in/eddonner/).
+MIT License - see LICENSE file for details.
