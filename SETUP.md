@@ -13,11 +13,11 @@ This guide will help you set up the Spotify AI Agent for your AI class demo.
 ### 1. Install Dependencies
 
 ```bash
-# Install required packages
-pip install -r requirements.txt
-
-# Or if using uv (recommended for this project)
+# Using uv (recommended - faster and more reliable)
 uv sync
+
+# Or using pip
+pip install -r requirements.txt
 ```
 
 ### 2. Get Spotify API Credentials
@@ -27,7 +27,7 @@ uv sync
 3. Fill in:
    - **App name**: "Spotify AI Agent Demo"
    - **App description**: "AI Agent for playing songs"
-   - **Redirect URI**: `http://localhost:8888/callback`
+   - **Redirect URI**: `http://127.0.0.1:8888/callback`
 4. Click "Save"
 5. Copy your **Client ID** and **Client Secret**
 
@@ -39,48 +39,40 @@ uv sync
 
 ### 4. Create Environment File
 
-Create a `.env` file in the project root:
-
-```bash
-# Copy the example file
-cp .env.example .env
-```
-
-Then edit `.env` with your actual credentials:
+Create a `.env` file in the project root with your credentials:
 
 ```env
 SPOTIFY_CLIENT_ID=your_actual_client_id_here
 SPOTIFY_CLIENT_SECRET=your_actual_client_secret_here
-SPOTIFY_REDIRECT_URI=http://localhost:8888/callback
+SPOTIFY_URI=http://127.0.0.1:8888/callback
 OPENAI_API_KEY=your_actual_openai_api_key_here
 ```
 
+**Note**: The environment variable is `SPOTIFY_URI` (not `SPOTIFY_REDIRECT_URI`) to match the code.
+
 ### 5. Prepare Spotify
 
-1. **Open Spotify** on your computer or phone
-2. **Start playing any song** (this activates the device for the API)
-3. **Keep Spotify open** while running the agent
+1. **Open Spotify** on your computer
+2. **Keep Spotify open** while running the agent (no need to play anything first)
 
-## Running the Demo
+## Running the Agent
 
-### Interactive Mode (Recommended for Demo)
+### Start the Agent
 
 ```bash
-python spotify_agent.py
+# Using uv (recommended)
+uv run python play_my_mode_agent.py
+
+# Or using python directly
+python play_my_mode_agent.py
 ```
 
-This starts an interactive chat where you can type natural language commands like:
+### Try These Commands
+
 - "Play Bohemian Rhapsody"
 - "Play some jazz music"
 - "Play Imagine by John Lennon"
-
-### Programmatic Demo
-
-```bash
-python demo.py
-```
-
-This runs a predefined set of test cases to show how function calling works.
+- "Play the latest Taylor Swift song"
 
 ## How It Works
 
@@ -92,51 +84,32 @@ The agent uses **OpenAI's Function Calling** feature:
 4. **Spotify API**: Searches and plays the song
 5. **Response**: Returns confirmation to the user
 
-## Key Features for AI Class Demo
+## Key Features
 
-- ✅ **Modern OpenAI SDK** with function calling
-- ✅ **Real API Integration** with Spotify
+- ✅ **Smart Device Detection** - Plays on available devices or your computer
 - ✅ **Natural Language Processing** - understands various ways to ask for songs
 - ✅ **Error Handling** - graceful failure when songs aren't found
-- ✅ **Interactive Demo** - perfect for live demonstrations
-- ✅ **Clear Code Structure** - easy to understand and modify
+- ✅ **Modern OpenAI SDK** with function calling
+- ✅ **Real API Integration** with Spotify
 
 ## Troubleshooting
 
 ### "No Spotify devices found"
-- Make sure Spotify is open and playing on a device
-- Try playing a song manually first, then run the agent
+- Make sure Spotify is open on your computer
+- The agent will try to play on your computer directly
 
 ### "Failed to get Spotify access token"
 - Check your Client ID and Secret in the .env file
-- Make sure the redirect URI matches exactly: `http://localhost:8888/callback`
+- Make sure the redirect URI matches exactly: `http://127.0.0.1:8888/callback`
 
 ### "OpenAI API Error"
 - Verify your OpenAI API key is correct
 - Check you have credits in your OpenAI account
 
 ### Import Errors
-- Make sure you installed requirements: `pip install -r requirements.txt`
+- Make sure you installed requirements: `uv sync` or `pip install -r requirements.txt`
 - Check you're using Python 3.12+
-
-## Customization Ideas
-
-For your AI class, you could extend this agent to:
-
-1. **Add more functions**:
-   - `pause_music()` - pause current playback
-   - `skip_song()` - skip to next song
-   - `get_current_song()` - show what's playing
-
-2. **Improve the AI**:
-   - Add conversation memory
-   - Handle playlists and albums
-   - Add music recommendations
-
-3. **Better UI**:
-   - Web interface with Gradio
-   - Voice input/output
-   - Mobile app
+- If using uv, make sure it's installed: `pip install uv`
 
 ## Cost Considerations
 

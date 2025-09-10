@@ -13,6 +13,10 @@ A simple AI agent that plays songs on Spotify using natural language commands an
 
 ### 1. Install Dependencies
 ```bash
+# Using uv (recommended)
+uv sync
+
+# Or using pip
 pip install -r requirements.txt
 ```
 
@@ -21,12 +25,16 @@ Create a `.env` file with your credentials:
 ```env
 SPOTIFY_CLIENT_ID=your_spotify_client_id
 SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
-SPOTIFY_URI=http://localhost:8888/callback
+SPOTIFY_URI=http://127.0.0.1:8888/callback
 OPENAI_API_KEY=your_openai_api_key
 ```
 
 ### 3. Run the Agent
 ```bash
+# Using uv (recommended)
+uv run python play_my_mode_agent.py
+
+# Or using python directly
 python play_my_mode_agent.py
 ```
 
